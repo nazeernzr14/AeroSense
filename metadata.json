@@ -1,0 +1,6 @@
+{
+  "name": "BreatheWise AI",
+  "description": "Smart Urban Air Quality Assistant — Breathe Better. Live Smarter. Real-time AQI intelligence, Gemini-powered daily planning, indoor air guidance, carbon impact analysis, and community pollution reporting.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

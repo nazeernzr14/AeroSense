@@ -1,0 +1,274 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile, air quality preferences, household groups, and alert settings.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "locationName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "ageGroup": {
+          "type": "string",
+          "enum": ["under_18", "18_34", "35_54", "55_64", "65_plus"]
+        },
+        "lifestyle": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "outdoorActivityMinutes": {
+          "type": "number"
+        },
+        "familyGroups": {
+          "type": "array"
+        },
+        "aqiScale": {
+          "type": "string",
+          "enum": ["us", "india"]
+        },
+        "theme": {
+          "type": "string",
+          "enum": ["light", "dark"]
+        },
+        "notifications": {
+          "type": "object"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "name",
+        "email",
+        "locationName",
+        "lat",
+        "lng",
+        "ageGroup",
+        "lifestyle",
+        "outdoorActivityMinutes",
+        "familyGroups",
+        "aqiScale",
+        "theme",
+        "notifications",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyPlan": {
+      "title": "DailyPlan",
+      "description": "User's personalized AI-generated daily schedule grounded in hourly AQI forecasts.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dateKey": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "locationName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "aqiAtGeneration": {
+          "type": "number"
+        },
+        "inputs": {
+          "type": "object"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "items": {
+          "type": "array"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "dateKey",
+        "locationName",
+        "aqiAtGeneration",
+        "inputs",
+        "summary",
+        "items",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Individual message in a user's private Gemini AI air quality assistant conversation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "assistant"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 8000
+        },
+        "aqiContext": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "role", "content", "aqiContext", "createdAt"]
+    },
+    "CommunityReport": {
+      "title": "CommunityReport",
+      "description": "Publicly visible community pollution report with zero personal contact information.",
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "garbage_burning",
+            "construction_dust",
+            "industrial_smoke",
+            "heavy_traffic",
+            "other"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "description": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1000
+        },
+        "locationLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 140
+        },
+        "lat": {
+          "type": "number"
+        },
+        "lng": {
+          "type": "number"
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "status": {
+          "type": "string",
+          "enum": ["reported", "under_review", "verified", "resolved"]
+        },
+        "confirmationsCount": {
+          "type": "number"
+        },
+        "flaggedCount": {
+          "type": "number"
+        },
+        "reporterAlias": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "reporterUid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "category",
+        "title",
+        "description",
+        "locationLabel",
+        "lat",
+        "lng",
+        "photoUrl",
+        "status",
+        "confirmationsCount",
+        "flaggedCount",
+        "reporterAlias",
+        "reporterUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only private user profile and preferences."
+    },
+    "/users/{userId}/plans/{planId}": {
+      "schema": { "$ref": "#/entities/DailyPlan" },
+      "description": "Owner-only daily schedules generated by the AI Smart Daily Planner."
+    },
+    "/users/{userId}/chat_messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Owner-only AI assistant chat history."
+    },
+    "/community_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/CommunityReport" },
+      "description": "Publicly readable community pollution reports containing zero PII."
+    }
+  }
+}
